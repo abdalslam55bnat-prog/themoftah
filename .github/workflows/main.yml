@@ -1,4 +1,4 @@
-د
+
 name: Build Windows EXE
 
 on:
@@ -12,14 +12,13 @@ permissions:
 
 jobs:
   build-windows:
-    name: Build AlFakher for Windows
     runs-on: windows-latest
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,13 +26,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows EXE
+      - name: Build EXE
         run: npm run dist -- --publish never
 
-      - name: Upload EXE files
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
           name: AlFakher-Windows-EXE
           path: dist/*.exe
           if-no-files-found: error
-          retention-days: 30
+          
