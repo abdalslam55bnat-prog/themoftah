@@ -1,16 +1,18 @@
-
+د
 name: Build Windows EXE
 
 on:
   workflow_dispatch:
   push:
-    branches: ["main"]
+    branches:
+      - main
 
 permissions:
   contents: read
 
 jobs:
   build-windows:
+    name: Build AlFakher for Windows
     runs-on: windows-latest
 
     steps:
@@ -25,8 +27,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build Windows installers
-        run: npm run dist
+      - name: Build Windows EXE
+        run: npm run dist -- --publish never
 
       - name: Upload EXE files
         uses: actions/upload-artifact@v4
